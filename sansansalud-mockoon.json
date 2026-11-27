@@ -1,0 +1,188 @@
+{
+  "uuid": "afd24ecb-baee-482f-ae9e-fe09b6535c66",
+  "lastMigration": 33,
+  "name": "SansanSalud",
+  "endpointPrefix": "api",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "6169bc06-87cf-4ec5-bcf7-71c55c0aef14",
+      "type": "http",
+      "documentation": "Listado de atenciones",
+      "method": "get",
+      "endpoint": "atenciones",
+      "responses": [
+        {
+          "uuid": "cc9d5375-49b7-4af0-a60e-eaf9ee51bb10",
+          "body": "[\n  {\n    \"id\": \"AT-101\",\n    \"pacienteRut\": \"19876543-2\",\n    \"pacienteNombre\": \"Constanza\",\n    \"pacienteApellido\": \"Valenzuela\",\n    \"medicoNombre\": \"Roberto\",\n    \"medicoApellido\": \"Munoz\",\n    \"especialidad\": \"CARDIOLOGIA\",\n    \"fechaHora\": \"2026-12-01T09:30:00Z\",\n    \"prevision\": \"FONASA\",\n    \"valorConsulta\": 45000,\n    \"estado\": \"CONFIRMADA\",\n    \"boxAtencion\": \"Box 304 - Piso 3\",\n    \"observacionesInternas\": \"Paciente con antecedentes de hipertensión arterial\",\n    \"sucursal\": \"Clínica Viña del Mar\",\n    \"codigoArancelario\": \"CARD-01-FON\"\n  },\n  {\n    \"id\": \"AT-102\",\n    \"pacienteRut\": \"17654321-K\",\n    \"pacienteNombre\": \"Diego\",\n    \"pacienteApellido\": \"Martinez\",\n    \"medicoNombre\": \"Camila\",\n    \"medicoApellido\": \"Fernandez\",\n    \"especialidad\": \"TRAUMATOLOGIA\",\n    \"fechaHora\": \"2026-12-01T11:00:00Z\",\n    \"prevision\": \"ISAPRE\",\n    \"valorConsulta\": 60000,\n    \"estado\": \"PENDIENTE\",\n    \"boxAtencion\": \"Box 102 - Piso 1\",\n    \"observacionesInternas\": \"Revisión radiografía de tobillo izquierdo\",\n    \"sucursal\": \"Centro Médico Reñaca\",\n    \"codigoArancelario\": \"TRAUM-04-ISA\"\n  },\n  {\n    \"id\": \"AT-103\",\n    \"pacienteRut\": \"20123456-7\",\n    \"pacienteNombre\": \"Valentina\",\n    \"pacienteApellido\": \"Rivas\",\n    \"medicoNombre\": \"Matias\",\n    \"medicoApellido\": \"Sepulveda\",\n    \"especialidad\": \"PEDIATRIA\",\n    \"fechaHora\": \"2026-12-01T14:15:00Z\",\n    \"prevision\": \"PARTICULAR\",\n    \"valorConsulta\": 50000,\n    \"estado\": \"REALIZADA\",\n    \"boxAtencion\": \"Box 208 - Piso 2\",\n    \"observacionesInternas\": \"Control de niño sano 4 años\",\n    \"sucursal\": \"Clínica Viña del Mar\",\n    \"codigoArancelario\": \"PED-02-PART\"\n  }\n]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Listado",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "87279b7f-d4d0-4a1b-b262-32cbbac4d001",
+      "type": "http",
+      "documentation": "Detalle por identificador",
+      "method": "get",
+      "endpoint": "atenciones/:id",
+      "responses": [
+        {
+          "uuid": "dc479682-609d-49a4-ae03-b36c87d1a02b",
+          "body": "{\n  \"statusCode\": 404,\n  \"message\": \"Atención médica no encontrada\",\n  \"error\": \"Not Found\"\n}",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "No encontrada",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "36cacae4-212f-4a78-8ee7-dc29c8b1d436",
+          "body": "{\n  \"id\": \"AT-101\",\n  \"pacienteRut\": \"19876543-2\",\n  \"pacienteNombre\": \"Constanza\",\n  \"pacienteApellido\": \"Valenzuela\",\n  \"medicoNombre\": \"Roberto\",\n  \"medicoApellido\": \"Munoz\",\n  \"especialidad\": \"CARDIOLOGIA\",\n  \"fechaHora\": \"2026-12-01T09:30:00Z\",\n  \"prevision\": \"FONASA\",\n  \"valorConsulta\": 45000,\n  \"estado\": \"CONFIRMADA\",\n  \"boxAtencion\": \"Box 304 - Piso 3\",\n  \"observacionesInternas\": \"Paciente con antecedentes de hipertensión arterial\",\n  \"sucursal\": \"Clínica Viña del Mar\",\n  \"codigoArancelario\": \"CARD-01-FON\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "AT-101",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "id",
+              "value": "AT-101",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "db33ab36-ce31-4837-ad0d-120fac397e2f",
+          "body": "{\n  \"id\": \"AT-102\",\n  \"pacienteRut\": \"17654321-K\",\n  \"pacienteNombre\": \"Diego\",\n  \"pacienteApellido\": \"Martinez\",\n  \"medicoNombre\": \"Camila\",\n  \"medicoApellido\": \"Fernandez\",\n  \"especialidad\": \"TRAUMATOLOGIA\",\n  \"fechaHora\": \"2026-12-01T11:00:00Z\",\n  \"prevision\": \"ISAPRE\",\n  \"valorConsulta\": 60000,\n  \"estado\": \"PENDIENTE\",\n  \"boxAtencion\": \"Box 102 - Piso 1\",\n  \"observacionesInternas\": \"Revisión radiografía de tobillo izquierdo\",\n  \"sucursal\": \"Centro Médico Reñaca\",\n  \"codigoArancelario\": \"TRAUM-04-ISA\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "AT-102",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "id",
+              "value": "AT-102",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "1f2e1f74-501f-41fc-8911-5a0926560175",
+          "body": "{\n  \"id\": \"AT-103\",\n  \"pacienteRut\": \"20123456-7\",\n  \"pacienteNombre\": \"Valentina\",\n  \"pacienteApellido\": \"Rivas\",\n  \"medicoNombre\": \"Matias\",\n  \"medicoApellido\": \"Sepulveda\",\n  \"especialidad\": \"PEDIATRIA\",\n  \"fechaHora\": \"2026-12-01T14:15:00Z\",\n  \"prevision\": \"PARTICULAR\",\n  \"valorConsulta\": 50000,\n  \"estado\": \"REALIZADA\",\n  \"boxAtencion\": \"Box 208 - Piso 2\",\n  \"observacionesInternas\": \"Control de niño sano 4 años\",\n  \"sucursal\": \"Clínica Viña del Mar\",\n  \"codigoArancelario\": \"PED-02-PART\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "AT-103",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "id",
+              "value": "AT-103",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": true,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "6169bc06-87cf-4ec5-bcf7-71c55c0aef14"
+    },
+    {
+      "type": "route",
+      "uuid": "87279b7f-d4d0-4a1b-b262-32cbbac4d001"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    }
+  ],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [],
+  "callbacks": []
+}
